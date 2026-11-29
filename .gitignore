@@ -1,0 +1,9 @@
+bin/
+obj/
+*.user
+*.suo
+*.xml
+*.pdb
+*.exe
+!build.bat
+!RUN-FILLUPFORM.bat

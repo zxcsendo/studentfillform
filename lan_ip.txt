@@ -1,0 +1,5 @@
+127.0.0.1
+# SQL host for shared StudentInformationSystem
+# Local on this PC: 127.0.0.1
+# Registrar Wi-Fi (other device hosts SQL): 192.168.100.171
+# After edit, restart FillupForm.exe — title bar shows the target.
