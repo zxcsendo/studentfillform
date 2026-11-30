@@ -1,4 +1,6 @@
 Imports System.Drawing
+Imports System.IO
+Imports System.Text
 Imports System.Windows.Forms
 
 Public Class frmFillUp
@@ -12,10 +14,10 @@ Public Class frmFillUp
         Me.MaximizeBox = False
         Me.MinimizeBox = True
         Me.StartPosition = FormStartPosition.CenterScreen
-        Me.ClientSize = New Size(960, 740)
+        Me.ClientSize = New Size(1180, 980)
         Me.MaximumSize = Me.Size
         Me.MinimumSize = Me.Size
-        Me.BackColor = Color.White
+        Me.BackColor = Color.FromArgb(128, 0, 32)
 
         web = New WebBrowser()
         web.Dock = DockStyle.Fill
@@ -33,6 +35,9 @@ Public Class frmFillUp
         WebUi.EnableModernBrowser("FillupForm.exe")
         Me.Text = "Datamex · Student Fill-up  →  " & Connection.GetDisplayTarget()
         Dim probe As String = Connection.ProbeDatabase()
-        web.DocumentText = WebUi.FillUpPageHtml(probe)
+        ' Write to disk so local Geist TTF @font-face paths resolve (DocumentText cannot)
+        Dim htmlPath As String = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "fillup.html")
+        File.WriteAllText(htmlPath, WebUi.FillUpPageHtml(probe), Encoding.UTF8)
+        web.Navigate(htmlPath)
     End Sub
 End Class
